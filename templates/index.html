@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical Cost Prediction</title>
+    <style>
+        body { font-family: Arial; background-color: #f2f2f2; text-align: center; }
+        form { background-color: white; padding: 20px; border-radius: 10px; width: 300px; margin: 50px auto; box-shadow: 0 0 10px #ccc; }
+        input, select { width: 90%; padding: 8px; margin: 10px 0; }
+        button { background-color: #4CAF50; color: white; padding: 10px; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+    <h2>💊 Medical Cost Prediction</h2>
+    <form action="/predict" method="post">
+        <input type="number" name="age" placeholder="Age" required><br>
+        <input type="number" name="bmi" placeholder="BMI" step="0.1" required><br>
+        <input type="number" name="children" placeholder="Number of Children" required><br>
+        <label>Smoker:</label>
+        <select name="smoker">
+            <option value="yes">Yes</option>
+            <option value="no">No</option>
+        </select><br>
+        <label>Sex:</label>
+        <select name="sex">
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+        </select><br>
+        <label>Region:</label>
+        <select name="region">
+            <option value="northeast">Northeast</option>
+            <option value="northwest">Northwest</option>
+            <option value="southeast">Southeast</option>
+            <option value="southwest">Southwest</option>
+        </select><br>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction_text %}
+        <h3>{{ prediction_text }}</h3>
+    {% endif %}
+</body>
+</html>
