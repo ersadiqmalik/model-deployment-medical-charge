@@ -47,7 +47,8 @@ def predict():
     except Exception as e:
         return render_template('index.html', prediction_text=f"Error: {str(e)}")
 
-def predict_json():
+@app.route('/api/predict', methods=['POST'])
+def api_predict():
     try:
         data = request.get_json()  # Receive JSON input
         
