@@ -4,6 +4,8 @@ import numpy as np
 from xgboost import XGBRegressor
 import sklearn as skl
 import pandas as pd
+import json
+from flask import jsonify
 
 app = Flask(__name__)
 
@@ -40,9 +42,32 @@ def predict():
     
        prediction = model.predict(input_data)[0]
 
+
        return render_template('index.html', prediction_text=f"Estimated Charges: ${prediction:.2f}")
     except Exception as e:
         return render_template('index.html', prediction_text=f"Error: {str(e)}")
+
+def predict_json():
+    try:
+        data = request.get_json()  # Receive JSON input
+        
+        # Convert JSON to DataFrame
+        input_data = pd.DataFrame([data])
+
+        # Predict using model
+        prediction = model.predict(input_data)[0]
+
+        # Return JSON response
+        return jsonify({
+            'estimated_charges': round(float(prediction), 2),
+            'status': 'success'
+        })
+
+    except Exception as e:
+        return jsonify({'error': str(e), 'status': 'failed'}), 400
+
+
+
 
 if __name__ == "__main__":
     app.run(debug=True)
